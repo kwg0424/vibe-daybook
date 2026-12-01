@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DayBook 로고 — 달력 한 장에 체크 표시. 어댑티브 아이콘 안전 영역(중앙 지름 66) 안에 들어간다.
+  색이 무시되는 테마 아이콘은 ic_launcher_mono.xml 로 따로 둔다.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 바닥 그림자 -->
+    <path
+        android:fillColor="#38000000"
+        android:pathData="M32,86 a22,3 0 1 0 44,0 a22,3 0 1 0 -44,0 Z" />
+
+    <!-- 달력 몸통 -->
+    <path
+        android:fillColor="#FFFBF1E4"
+        android:pathData="M34,34 H74 A4,4 0 0 1 78,38 V76 A4,4 0 0 1 74,80 H34 A4,4 0 0 1 30,76 V38 A4,4 0 0 1 34,34 Z" />
+
+    <!-- 윗줄(머리띠) -->
+    <path
+        android:fillColor="#FF6B4429"
+        android:pathData="M34,34 H74 A4,4 0 0 1 78,38 V46 H30 V38 A4,4 0 0 1 34,34 Z" />
+
+    <!-- 고리 두 개 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M40,28 h4 a1,1 0 0 1 1,1 v8 a1,1 0 0 1 -1,1 h-4 a1,1 0 0 1 -1,-1 v-8 a1,1 0 0 1 1,-1 Z M64,28 h4 a1,1 0 0 1 1,1 v8 a1,1 0 0 1 -1,1 h-4 a1,1 0 0 1 -1,-1 v-8 a1,1 0 0 1 1,-1 Z" />
+
+    <!-- 체크 표시 -->
+    <path
+        android:fillColor="#FF6B4429"
+        android:pathData="M42.5,63 L46,59.5 L51,64.5 L62,53 L65.5,56.5 L51,71 Z" />
+</vector>

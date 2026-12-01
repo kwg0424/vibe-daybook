@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">DayBook</string>
+    <string name="widget_description">기념일 며칠째인지 바탕화면에 보여 줍니다</string>
+</resources>

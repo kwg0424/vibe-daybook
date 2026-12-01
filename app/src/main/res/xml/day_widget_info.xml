@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  갱신은 updatePeriodMillis 가 아니라 매일 자정 알람(DayAlarmReceiver)이 맡는다.
+  기본 크기는 1x1 이고 늘릴 수 있다. 처음 추가하면 표시할 기념일이 없어 안내가 나오고, 그 위젯을 누르면 기념일 선택 화면이 열린다.
+  reconfigurable: 위젯을 길게 누르면 `삭제` 옆에 `설정` 이 나오고, 누르면 WidgetConfigActivity(기념일 선택)가 열린다.
+  configuration_optional: 처음 놓을 때는 그 화면을 건너뛴다.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.example.daybook.WidgetConfigActivity"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/widget_rows"
+    android:minWidth="40dp"
+    android:minHeight="40dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="1"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional" />
