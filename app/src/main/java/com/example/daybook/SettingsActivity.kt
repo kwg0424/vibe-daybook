@@ -120,8 +120,8 @@ private fun SettingsRoot(onClose: () -> Unit) {
         AnniversaryDialog(
             initial = null,
             style = settings.dateStyle,
-            onSave = { title, widgetTitle, date, fromOne ->
-                store.save(Anniversary(store.newId(), title, date, fromOne, widgetTitle))
+            onSave = { title, widgetTitle, date, fromOne, calendarSync ->
+                store.save(Anniversary(store.newId(), title, date, fromOne, widgetTitle, calendarSync))
                 list = store.load()
                 AppSync.apply(context)
                 adding = false
@@ -136,8 +136,8 @@ private fun SettingsRoot(onClose: () -> Unit) {
         AnniversaryDialog(
             initial = item,
             style = settings.dateStyle,
-            onSave = { title, widgetTitle, date, fromOne ->
-                store.save(item.copy(title = title, widgetTitle = widgetTitle, date = date, startFromOne = fromOne))
+            onSave = { title, widgetTitle, date, fromOne, calendarSync ->
+                store.save(item.copy(title = title, widgetTitle = widgetTitle, date = date, startFromOne = fromOne, calendarSync = calendarSync))
                 list = store.load()
                 AppSync.apply(context)
                 editing = null

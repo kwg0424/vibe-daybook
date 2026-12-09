@@ -104,20 +104,20 @@ fun SettingsScreen(
                         )
                     }
                 }
-                Button(onClick = onAdd, modifier = Modifier.fillMaxWidth()) { Text("＋ 추가") }
+                Button(onClick = onAdd, modifier = Modifier.fillMaxWidth()) { Text("추가") }
             }
 
-            // 기념일 알림 · 날짜 표시 · 기본 달력에 표시를 한 카드에 모았다.
+            // 기념일 알림 · 기본 달력 연동 · 날짜 표시를 한 카드에 모았다.
             SectionCard(spacing = 6.dp) {
                 SectionTitle("일반")
                 ToggleRow("기념일 알림", settings.noticeEnabled, onNotice)
+                ToggleRow("기본 달력에 연동", settings.calendarEnabled, onCalendar)
                 OptionRow(
                     label = "날짜 표시",
-                    options = listOf(DateStyle.DAYS to "365일", DateStyle.YMD to "3개월 7일"),
+                    options = listOf(DateStyle.DAYS to "일", DateStyle.YMD to "년월일"),
                     selected = settings.dateStyle,
                     onSelect = { onChange(settings.copy(dateStyle = it)) },
                 )
-                ToggleRow("기본 달력에 표시", settings.calendarEnabled, onCalendar)
             }
 
             SectionCard(spacing = 6.dp) {
@@ -159,7 +159,7 @@ fun SettingsScreen(
                         label = "위젯 클릭",
                         options = listOf(
                             WidgetClick.NONE to "없음",
-                            WidgetClick.APP to "앱",
+                            WidgetClick.APP to "DayBook",
                             WidgetClick.CALENDAR to "달력",
                         ),
                         selected = settings.widgetClick,

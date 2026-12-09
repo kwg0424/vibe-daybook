@@ -43,7 +43,7 @@ private const val DAY_MILLIS = 86_400_000L
 fun AnniversaryDialog(
     initial: Anniversary?,
     style: DateStyle,
-    onSave: (title: String, widgetTitle: String, date: LocalDate, fromOne: Boolean) -> Unit,
+    onSave: (title: String, widgetTitle: String, date: LocalDate, fromOne: Boolean, calendarSync: Boolean) -> Unit,
     onDelete: (() -> Unit)?,
     onDismiss: () -> Unit,
 ) {
@@ -51,6 +51,7 @@ fun AnniversaryDialog(
     var widgetTitle by remember { mutableStateOf(initial?.widgetTitle.orEmpty()) }
     var date by remember { mutableStateOf(initial?.date ?: LocalDate.now()) }
     var fromOne by remember { mutableStateOf(initial?.startFromOne ?: true) }
+    var calendarSync by remember { mutableStateOf(initial?.calendarSync ?: true) }
     var picking by remember { mutableStateOf(false) }
     var confirmingDelete by remember { mutableStateOf(false) }
 
@@ -91,6 +92,8 @@ fun AnniversaryDialog(
                     selected = fromOne,
                     onSelect = { fromOne = it },
                 )
+                // 기본값은 켬. 끄면 이 기념일은 기본 달력에 나오지 않는다(설정의 "기본 달력에 연동"이 켜져 있을 때).
+                ToggleRow("기본 달력 연동", calendarSync) { calendarSync = it }
                 // 날짜·시작을 바꾸는 즉시 지금 기준 결과를 보여 준다. 날짜 표시 설정의 형식을 따른다.
                 Text(
                     "오늘 기준 ${DayCalc.format(date, LocalDate.now(), fromOne, style)}",
@@ -108,7 +111,7 @@ fun AnniversaryDialog(
                 Spacer(Modifier.weight(1f))
                 TextButton(onClick = onDismiss) { Text("취소") }
                 TextButton(
-                    onClick = { onSave(title.trim(), widgetTitle.trim(), date, fromOne) },
+                    onClick = { onSave(title.trim(), widgetTitle.trim(), date, fromOne, calendarSync) },
                     enabled = title.isNotBlank(),
                 ) { Text("저장") }
             }

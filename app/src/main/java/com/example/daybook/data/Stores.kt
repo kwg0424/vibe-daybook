@@ -72,6 +72,8 @@ class AnniversaryStore(context: Context) {
                 startFromOne = o.optBoolean("one", true),
                 // 위젯 제목이 생기기 전에 저장된 기념일은 지금까지 위젯에 나오던 제목을 그대로 쓴다.
                 widgetTitle = if (o.has("wt")) o.getString("wt") else o.getString("title"),
+                // 이전에 저장한 기념일은 모두 연동 상태로 이어받는다.
+                calendarSync = o.optBoolean("cal", true),
             )
         }
     }.getOrDefault(emptyList())
@@ -97,7 +99,8 @@ class AnniversaryStore(context: Context) {
                     .put("title", it.title)
                     .put("day", it.date.toEpochDay())
                     .put("one", it.startFromOne)
-                    .put("wt", it.widgetTitle),
+                    .put("wt", it.widgetTitle)
+                    .put("cal", it.calendarSync),
             )
         }
         return prefs.edit().putString(KEY_LIST, array.toString()).commit()

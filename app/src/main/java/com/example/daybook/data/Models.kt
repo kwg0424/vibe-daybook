@@ -35,6 +35,8 @@ data class Anniversary(
     val startFromOne: Boolean = true,
     /** 위젯에만 나올 제목. 비워 두면 위젯에 제목 없이 날짜(며칠째)만 나온다. */
     val widgetTitle: String = "",
+    /** 기본 달력에 연동할지(설정의 "기본 달력에 연동"이 켜져 있을 때). 끄면 이 기념일은 기본 달력에 나오지 않는다. */
+    val calendarSync: Boolean = true,
 )
 
 data class DaySettings(

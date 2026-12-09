@@ -85,7 +85,8 @@ object CalendarSync {
     private fun sync(resolver: ContentResolver, list: List<Anniversary>) {
         val calendarId = ensureCalendar(resolver) ?: return
         resolver.delete(asSyncAdapter(Events.CONTENT_URI), "${Events.CALENDAR_ID}=?", arrayOf(calendarId.toString()))
-        list.forEach { item ->
+        // 기념일마다 "기본 달력 연동"을 끈 것은 달력에 넣지 않는다.
+        list.filter { it.calendarSync }.forEach { item ->
             val values = ContentValues().apply {
                 put(Events.CALENDAR_ID, calendarId)
                 put(Events.TITLE, item.title)
